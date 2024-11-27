@@ -1,0 +1,42 @@
+import { defineConfig } from 'vitepress'
+
+// https://vitepress.dev/reference/site-config
+export default defineConfig({
+  srcDir: "./docs",
+  title: "Log4CoCoTea",
+  description: "博客，用于日常记录",
+  themeConfig: {
+    // https://vitepress.dev/reference/default-theme-config
+    nav: [
+      { text: 'Home', link: '/' },
+      { text: '日常记录', link: '/records/Java无法获取真实IP' },
+      { text: '我的开源', link: '/open-source/index' },
+    ],
+
+    sidebar: [
+      {
+        text: '日常记录',
+        items: [
+          { text: 'Java无法获取真实IP', link: '/records/Java无法获取真实IP' },
+          { text: 'MyBatits踩坑之类型转换异常', link: '/records/MyBatits踩坑之类型转换异常' }
+        ]
+      },
+      {
+        text: '我的开源',
+        items: [
+          { text: '我的开源', link: '/open-source/index' },
+        ]
+      },
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/CoCoTeaNet' }
+    ],
+
+    footer: {
+      message: '<a href="https://beian.miit.gov.cn">粤ICP备2020085895号-2</a>',
+      copyright: 'Copyright © 2024-present CoCoTea'
+    }
+  }
+  
+})
