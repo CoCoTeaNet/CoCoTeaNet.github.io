@@ -7,8 +7,10 @@ author: CoCoTea
 ---
 
 ## 引言
-这是在迭代需求的时候发现的一个问题，改一个Mapper的方法加了参数，比如：
+这是在迭代需求的时候发现的一个问题，改个Mapper的方法加了参数，比如：
+```java
 List<Xxx> findXxx(@Param("aa") String aa); ==> List<Xxx> findXxx(@Param("aa") String aa, @Param("bb") String bb);
+```
 信心满满直接部署测试环境，结果Error了！！！
 
 ## 原因

@@ -24,7 +24,15 @@ export default defineConfig({
       {
         text: '我的开源',
         items: [
-          { text: '我的开源', link: '/open-source/index' },
+          { 
+            text: '目录', link: '/open-source/index',
+            items: [
+              { text: 'SraAdmin', link: '/open-source/SraAdmin' },
+              { text: 'SraAdmin-Solon', link: '/open-source/SraAdmin-Solon' },
+              { text: 'ElysianAnime', link: '/open-source/ElysianAnime' },
+              { text: 'ElysianAnime-Viewer', link: '/open-source/ElysianAnime-Viewer' },
+            ] 
+          },
         ]
       },
     ],
