@@ -5,10 +5,6 @@ SraAdmin是一个前后端分离的后台管理系统，引入了市面上常用
 前端技术栈：vue3+vue-router+typescript+elementui
 
 
-## 更新日志
-[release-note.md](./release-note.md)
-
-
 ## 附加仓库
 - sra-admin-vue（前端项目，基于VUE开发）：https://gitee.com/momoljw/sra-admin-vue
 - sra-admin-solon：https://gitee.com/momoljw/sra-admin-solon
@@ -19,19 +15,6 @@ SraAdmin是一个前后端分离的后台管理系统，引入了市面上常用
 - XXX网站 | 博客网站
 - 编程学习 | 毕业设计
 - XXX管理系统
-
-
-## 图片演示
-<table>
-    <tr>
-        <td><img src="./doc/imgs/ys_21.jpg" alt="ys_1"/></td>
-        <td><img src="./doc/imgs/ys_22.png" alt="ys_2"/></td>
-    </tr>
-    <tr>
-        <td><img src="./doc/imgs/ys_23.jpg" alt="ys_3"/></td>
-        <td><img src="./doc/imgs/ys_24.jpg" alt="ys_4"/></td>
-    </tr>
-</table>
 
 
 ## 软件架构
@@ -53,9 +36,6 @@ SraAdmin是一个前后端分离的后台管理系统，引入了市面上常用
 2. 数据库运行脚本：/doc/sql/*.sql
 3. 项目启动类：sra-admin-service/sra-web/src/main/java/net/cocotea/admin/Launcher.java
 ```
-
-### 访问地址
-测试后端接口：http://localhost:9000/test/index
 
 
 ## 项目结构
@@ -94,12 +74,3 @@ SraAdmin是一个前后端分离的后台管理系统，引入了市面上常用
 
 - [贡献指南](https://gitee.com/gitee-community/opensource-guide/blob/master/%E8%B4%A1%E7%8C%AE%E6%8C%87%E5%8D%97.md)
 - 如有更好的想法，欢迎提[issue](https://gitee.com/momoljw/sss-rbac-admin/issues)
-
-
-## SraAdmin交流群
-QQ群：[![加入QQ群](https://img.shields.io/badge/-543112505-brightgreen)](https://jq.qq.com/?_wv=1027&k=lxODRWpq)
-
-
-## 感谢支持
-- [JetBrain Idea](https://jb.gg/OpenSourceSupport)  
-![jetbrains](./doc/imgs/jb_beam.svg)

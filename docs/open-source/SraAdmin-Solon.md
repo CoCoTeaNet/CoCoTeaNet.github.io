@@ -15,19 +15,6 @@ SraAdmin-Solon 是一个前后端分离的脚手架项目，国产化核心框�
 - SraAdmin-Vue（前端项目，基于VUE开发）：https://gitee.com/momoljw/sra-admin-vue
 
 
-## 图片演示
-<table>
-    <tr>
-        <td><img src="./doc/imgs/ys_21.jpg" alt="ys_1"/></td>
-        <td><img src="./doc/imgs/ys_22.png" alt="ys_2"/></td>
-    </tr>
-    <tr>
-        <td><img src="./doc/imgs/ys_23.jpg" alt="ys_3"/></td>
-        <td><img src="./doc/imgs/ys_24.jpg" alt="ys_4"/></td>
-    </tr>
-</table>
-
-
 ## 软件架构
 [![image.png](https://i.postimg.cc/Bn7TLCXv/image.png)](https://i.postimg.cc/Bn7TLCXv/image.png)
 
@@ -48,8 +35,6 @@ SraAdmin-Solon 是一个前后端分离的脚手架项目，国产化核心框�
 3. 项目启动类：src/main/java/net/cocotea/admin/Launcher.java
 ```
 
-### 访问地址
-测试后端接口：http://localhost:9000/test/index
 
 ## 项目结构
 ```
@@ -94,4 +79,4 @@ QQ群：[![加入QQ群](https://img.shields.io/badge/-543112505-brightgreen)](ht
 
 ## 感谢支持
 - [JetBrain Idea](https://jb.gg/OpenSourceSupport)  
-![jetbrains](./doc/imgs/jb_beam.svg)
+
