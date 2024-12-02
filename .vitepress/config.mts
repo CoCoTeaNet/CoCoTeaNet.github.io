@@ -8,8 +8,9 @@ export default defineConfig({
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     nav: [
-      { text: 'Home', link: '/' },
+      { text: 'HOME', link: '/' },
       { text: '日常记录', link: '/records/Java无法获取真实IP' },
+      { text: '经验分享', link: '/shares/index' },
       { text: '我的开源', link: '/open-source/index' },
     ],
 
@@ -19,6 +20,12 @@ export default defineConfig({
         items: [
           { text: 'Java无法获取真实IP', link: '/records/Java无法获取真实IP' },
           { text: 'MyBatits踩坑之类型转换异常', link: '/records/MyBatits踩坑之类型转换异常' }
+        ]
+      },
+      {
+        text: '经验分享',
+        items: [
+          { text: '分享经验之SpringBoot3项目改造到Solon2项目', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' }
         ]
       },
       {

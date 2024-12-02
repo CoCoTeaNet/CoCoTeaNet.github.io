@@ -11,8 +11,11 @@ hero:
       text: 快速开始
       link: /records/Java无法获取真实IP
     - theme: alt
-      text: 日志归档
-      link: /records/Java无法获取真实IP
+      text: 日常记录
+      link: /records/index
+    - theme: alt
+      text: 经验分享
+      link: /shares/index
 
 features:
   - title: 分享
