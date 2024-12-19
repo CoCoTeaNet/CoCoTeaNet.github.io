@@ -19,7 +19,8 @@ export default defineConfig({
         text: '日常记录',
         items: [
           { text: 'Java无法获取真实IP', link: '/records/Java无法获取真实IP' },
-          { text: 'MyBatits踩坑之类型转换异常', link: '/records/MyBatits踩坑之类型转换异常' }
+          { text: 'MyBatits踩坑之类型转换异常', link: '/records/MyBatits踩坑之类型转换异常' },
+          { text: '在LambdaQueryWrapper中遇到一个有意思的问题', link: '/records/在LambdaQueryWrapper中遇到一个有意思的问题' },
         ]
       },
       {
