@@ -6,6 +6,8 @@ export default defineConfig({
   title: "Log4CoCoTea",
   description: "博客，用于日常记录",
   themeConfig: {
+    logo: './public/logo.svg',
+
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'HOME', link: '/' },
