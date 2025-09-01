@@ -28,7 +28,8 @@ export default defineConfig({
       {
         text: '经验分享',
         items: [
-          { text: '分享经验之SpringBoot3项目改造到Solon2项目', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' }
+          { text: '「分享经验」SpringBoot3项目改造到Solon2项目', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' },
+          { text: '「分享经验」solon项目原生打包-AOT技术', link: '/shares/solon项目原生打包_solon-aot' },
         ]
       },
       {
