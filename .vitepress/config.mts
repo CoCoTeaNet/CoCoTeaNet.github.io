@@ -5,20 +5,52 @@ export default defineConfig({
   srcDir: "./docs",
   title: "Log4CoCoTea",
   description: "博客，用于日常记录",
+
+  // 启用干净美观的 URL
+  cleanUrls: true,
+
+  // 最后更新时间
+  lastUpdated: false,
+
   themeConfig: {
     logo: './public/logo.svg',
 
+    // 搜索功能
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: {
+            buttonText: '搜索文章',
+            buttonAriaLabel: '搜索文章'
+          },
+          modal: {
+            displayDetails: '显示详细列表',
+            resetButtonTitle: '清除搜索条件',
+            backButtonTitle: '关闭搜索',
+            noResultsText: '没有找到相关结果',
+            footer: {
+              selectText: '选择',
+              navigateText: '切换',
+              closeText: '关闭'
+            }
+          }
+        }
+      }
+    },
+
     // https://vitepress.dev/reference/default-theme-config
     nav: [
-      { text: 'HOME', link: '/' },
-      { text: '日常记录', link: '/records/Java无法获取真实IP' },
-      { text: '经验分享', link: '/shares/index' },
-      { text: '我的开源', link: '/open-source/index' },
+      { text: '🏠 HOME', link: '/' },
+      { text: '📝 日常记录', link: '/records/Java无法获取真实IP' },
+      { text: '💡 经验分享', link: '/shares/index' },
+      { text: '⭐ 我的开源', link: '/open-source/index' },
     ],
 
     sidebar: [
       {
-        text: '日常记录',
+        text: '📝 日常记录',
+        collapsed: false,
         items: [
           { text: 'Java无法获取真实IP', link: '/records/Java无法获取真实IP' },
           { text: 'MyBatits踩坑之类型转换异常', link: '/records/MyBatits踩坑之类型转换异常' },
@@ -26,27 +58,33 @@ export default defineConfig({
         ]
       },
       {
-        text: '经验分享',
+        text: '💡 经验分享',
+        collapsed: false,
         items: [
-          { text: '「分享经验」SpringBoot3项目改造到Solon2项目', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' },
-          { text: '「分享经验」solon项目原生打包-AOT技术', link: '/shares/solon项目原生打包_solon-aot' },
+          { text: 'SpringBoot3 → Solon2 改造', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' },
+          { text: 'Solon 原生打包 - AOT技术', link: '/shares/solon项目原生打包_solon-aot' },
         ]
       },
       {
-        text: '我的开源',
+        text: '⭐ 我的开源',
+        collapsed: false,
         items: [
-          { 
+          {
             text: '目录', link: '/open-source/index',
             items: [
-              { text: 'SraAdmin', link: '/open-source/SraAdmin' },
-              { text: 'SraAdmin-Solon', link: '/open-source/SraAdmin-Solon' },
               { text: 'ElysianAnime', link: '/open-source/ElysianAnime' },
-              { text: 'ElysianAnime-Viewer', link: '/open-source/ElysianAnime-Viewer' },
-            ] 
+              { text: 'CyreneAdmin', link: '/open-source/CyreneAdmin' },
+            ]
           },
         ]
       },
     ],
+
+    // 返回顶部
+    docFooter: {
+      prev: '上一页',
+      next: '下一页'
+    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/CoCoTeaNet' }
@@ -57,5 +95,5 @@ export default defineConfig({
       copyright: 'Copyright © 2024-present CoCoTea'
     }
   }
-  
+
 })

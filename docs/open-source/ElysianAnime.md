@@ -1,40 +1,44 @@
-﻿# ElysianAnime
+---
+title: ElysianAnime
+description: 一个专注动漫番剧管理的私人媒体服务器
+---
 
-## 项目简介
+# 🌸 ElysianAnime
 
-这是一个专注动漫番剧管理服务，主要用于部署在私人服务器上，订阅并下载RSS内容，然后自动追番~~~
+> 一个专注动漫番剧管理的私人媒体服务器 —— RSS 订阅 · 自动下载 · 智能追番 · 私有化部署
 
-## 图片演示
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+  <a href="https://github.com/CoCoTeaNet/ElysianAnime" target="_blank">
+    <img src="https://img.shields.io/github/stars/CoCoTeaNet/ElysianAnime?style=social" alt="stars">
+  </a>
+  <a href="https://github.com/CoCoTeaNet/ElysianAnime/blob/main/LICENSE" target="_blank">
+    <img src="https://img.shields.io/github/license/CoCoTeaNet/ElysianAnime" alt="license">
+  </a>
+  <img src="https://img.shields.io/badge/Java-17-blue" alt="Java">
+  <img src="https://img.shields.io/badge/Vue-3-4FC08D" alt="Vue3">
+</div>
 
-<table>
-    <tr>
-        <td><img src="https://s2.loli.net/2024/11/28/pFYerHvohikbKsB.png" alt="ys_1"/></td>
-        <td><img src="https://s2.loli.net/2024/11/28/OT3JaUspN14PYxE.png" alt="ys_2"/></td>
-    </tr>
-    <tr>
-        <td><img src="https://s2.loli.net/2024/11/28/Ct4dJWZcwufG3gL.png" alt="ys_4"/></td>
-        <td><img src="https://s2.loli.net/2024/11/28/zovg5e2t1OpiLqB.png" alt="ys_3"/></td>
-    </tr>
-</table>
+## 📖 项目简介
 
+ElysianAnime 是一个运行在本地环境的番剧媒体库工具。它主要用于解决 RSS 订阅、自动下载以及本地媒体文件的整理展示问题，辅助用户更方便地管理 NAS 中的动漫资源。
 
-## 启动说明
+## ✨ 功能特性
 
-### 步骤
+- **📡 RSS 订阅管理**：支持解析 RSS 源，根据设定规则筛选并匹配番剧资源
+- **🔗 下载器对接**：对接 qBittorrent，将匹配到的资源自动推送至下载队列
+- **🖥️ Web 可视化**：提供基于 Web 的管理后台，以海报墙形式展示已订阅或入库的媒体信息
+- **🏠 本地部署**：适合部署在 NAS 或个人服务器上，通过 Docker 或源码运行
+- **🧩 客户端支持**：可配合配套的桌面端播放器使用，支持调用本地播放器打开资源
 
-1. 运行数据库脚本
-2. 启动本地Redis并运行后端服务
-3. 安装前端依赖并运行前端项目
+## 🛠️ 技术栈
 
+| 分类 | 技术 |
+|------|------|
+| 后端 | Java 17 (Spring Boot) |
+| 前端 | Vue 3 + TypeScript |
+| 数据库 | MySQL 8.0+ |
+| 缓存 | Redis |
 
-## 环境要求
+## 🔗 相关链接
 
-- JDK：17+
-- Nodejs：14+
-- MySQL：8.0+
-- Redis
-- qBittorrent
-
-## 拓展项目
-
-- [ElysianAnime-Viewer](https://github.com/CoCoTeaNet/ElysianAnime-Viewer) 桌面端应用（嵌入Mpv,播放体验更好）
+- [GitHub 仓库](https://github.com/CoCoTeaNet/ElysianAnime)

@@ -1,0 +1,292 @@
+/* ============================================
+   Log4CoCoTea - 自定义美化主题
+   ============================================ */
+
+/* --- 全局配色 --- */
+:root {
+  /* 柔和奶油色系 */
+  --vp-c-brand-1: #e07a5f;
+  --vp-c-brand-2: #d86a4a;
+  --vp-c-brand-3: #c95a3a;
+  --vp-c-brand-soft: rgba(224, 122, 95, 0.14);
+
+  /* 自定义变量 */
+  --my-accent: #e07a5f;
+  --my-accent-light: #f4a892;
+  --my-bg-warm: #fefcf8;
+  --my-bg-card: #ffffff;
+  --my-border: #f0ebe3;
+  --my-text-muted: #9c927c;
+}
+
+/* --- 全局背景 --- */
+body {
+  background-color: var(--my-bg-warm);
+}
+
+/* --- 导航栏 --- */
+.VPNav {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(254, 252, 248, 0.85) !important;
+  border-bottom: 1px solid var(--my-border);
+}
+
+.VPNavBarTitle .title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #e07a5f, #d86a4a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.VPNavBarMenuLink {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.VPNavBarMenuLink:hover {
+  color: var(--my-accent) !important;
+}
+
+/* --- 首页 Hero 区域 --- */
+.VPHomeHero {
+  padding-top: 4rem !important;
+  padding-bottom: 2rem !important;
+}
+
+.VPHomeHero .name {
+  background: linear-gradient(135deg, #e07a5f 0%, #d86a4a 40%, #c95a3a 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.VPHomeHero .text {
+  color: #5c4f43 !important;
+  font-weight: 500;
+}
+
+.VPHomeHero .tagline {
+  color: var(--my-text-muted) !important;
+  font-style: italic;
+}
+
+/* Hero 按钮美化 */
+.VPHomeHero .actions .brand {
+  background: linear-gradient(135deg, #e07a5f, #d86a4a) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(224, 122, 95, 0.3);
+  transition: all 0.3s ease !important;
+}
+
+.VPHomeHero .actions .brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(224, 122, 95, 0.4);
+}
+
+.VPHomeHero .actions .alt {
+  border: 1.5px solid var(--my-border) !important;
+  border-radius: 12px !important;
+  background: var(--my-bg-card) !important;
+  color: #5c4f43 !important;
+  font-weight: 500;
+  transition: all 0.3s ease !important;
+}
+
+.VPHomeHero .actions .alt:hover {
+  border-color: var(--my-accent) !important;
+  color: var(--my-accent) !important;
+  transform: translateY(-2px);
+}
+
+/* --- Hero 区域图片/logo 装饰 --- */
+.VPHomeHero .image-src {
+  filter: drop-shadow(0 8px 24px rgba(224, 122, 95, 0.15));
+  transition: transform 0.5s ease;
+}
+.VPHomeHero .image-src:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* --- 首页特性卡片 --- */
+.VPHomeFeatures {
+  padding-top: 2rem !important;
+}
+
+.VPFeature {
+  border: 1px solid var(--my-border);
+  border-radius: 16px !important;
+  background: var(--my-bg-card) !important;
+  padding: 24px !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e07a5f, #f4a892, #e07a5f);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.VPFeature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(224, 122, 95, 0.1) !important;
+  border-color: var(--my-accent-light);
+}
+
+.VPFeature:hover::before {
+  opacity: 1;
+}
+
+.VPFeature .title {
+  font-weight: 700 !important;
+  color: #3d352e !important;
+  font-size: 1.1rem !important;
+}
+
+.VPFeature .details {
+  color: var(--my-text-muted) !important;
+  line-height: 1.6;
+}
+
+/* --- 侧边栏 --- */
+.VPSidebar {
+  background-color: var(--my-bg-warm) !important;
+}
+
+.VPSidebarItem .text {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.VPSidebarItem.is-active .text {
+  color: var(--my-accent) !important;
+}
+
+.VPSidebarItem .item:hover .text {
+  color: var(--my-accent) !important;
+}
+
+/* --- 内容美化 --- */
+.vp-doc h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #3d352e, #5c4f43);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vp-doc h2 {
+  border-top: none !important;
+  padding-top: 24px !important;
+  color: #3d352e !important;
+  font-weight: 700;
+}
+
+.vp-doc h2::before {
+  content: '✦ ';
+  color: var(--my-accent);
+  -webkit-text-fill-color: var(--my-accent);
+}
+
+.vp-doc h3 {
+  color: #5c4f43 !important;
+  font-weight: 600;
+}
+
+/* 代码块美化 */
+.vp-doc div[class*='language-'] {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.vp-doc .line-numbers-wrapper {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 行内链接 */
+.vp-doc a {
+  color: var(--my-accent) !important;
+  text-decoration: none !important;
+  border-bottom: 1.5px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.vp-doc a:hover {
+  border-bottom-color: var(--my-accent);
+}
+
+/* 引用块 */
+.vp-doc blockquote {
+  border-left: 4px solid var(--my-accent) !important;
+  background: rgba(224, 122, 95, 0.04);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 20px;
+}
+
+/* 表格 */
+.vp-doc table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* --- 页脚美化 --- */
+.VPFooter {
+  border-top: 1px solid var(--my-border) !important;
+  background: var(--my-bg-card) !important;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  color: var(--my-text-muted) !important;
+}
+
+.VPFooter a {
+  color: var(--my-accent) !important;
+  text-decoration: none;
+}
+
+/* --- 文字选择颜色 --- */
+::selection {
+  background: rgba(224, 122, 95, 0.2);
+  color: #3d352e;
+}
+
+/* --- 滚动条美化 --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--my-bg-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd5c8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9bfaf;
+}
+
+/* --- 响应式调整 --- */
+@media (max-width: 640px) {
+  .VPHomeHero .name {
+    font-size: 2.5rem !important;
+  }
+  .VPFeature {
+    padding: 18px !important;
+  }
+}
