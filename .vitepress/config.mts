@@ -13,7 +13,7 @@ export default defineConfig({
   lastUpdated: false,
 
   themeConfig: {
-    logo: './public/logo.svg',
+    logo: '/logo.svg',
 
     // 搜索功能
     search: {
