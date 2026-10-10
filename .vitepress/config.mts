@@ -3,8 +3,10 @@ import { defineConfig } from 'vitepress'
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   srcDir: "./docs",
-  title: "Log4CoCoTea",
+  title: "CoCoTea事件簿",
   description: "博客，用于日常记录",
+  // 中文站点
+  lang: "zh-CN",
 
   // 启用干净美观的 URL
   cleanUrls: true,
@@ -42,7 +44,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '🏠 HOME', link: '/' },
-      { text: '📝 日常记录', link: '/records/Java无法获取真实IP' },
+      { text: '📝 日常记录', link: '/records/index' },
       { text: '💡 经验分享', link: '/shares/index' },
       { text: '⭐ 我的开源', link: '/open-source/index' },
     ],
@@ -63,6 +65,7 @@ export default defineConfig({
         items: [
           { text: 'SpringBoot3 → Solon2 改造', link: '/shares/分享经验之SpringBoot3项目改造到Solon2项目' },
           { text: 'Solon 原生打包 - AOT技术', link: '/shares/solon项目原生打包_solon-aot' },
+          { text: 'DBeaver 如何配置外部 SQL 格式化程序', link: '/shares/dbeaver如何配置外部SQL格式化程序' },
         ]
       },
       {

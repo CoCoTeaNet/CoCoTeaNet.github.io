@@ -3,16 +3,16 @@
 layout: home
 
 hero:
-  name: "🍵 Log4CoCoTea"
+  name: "🍵 CoCoTea事件簿"
   text: "日志簿 —— 记录日常生活的点滴"
   tagline: 为追求完美无瑕的事物而奋斗 🚀
   image:
     src: /logo.svg
-    alt: Log4CoCoTea
+    alt: CoCoTea事件簿
   actions:
     - theme: brand
       text: 📖 开始阅读
-      link: /records/Java 无法获取真实 IP
+      link: /records/Java无法获取真实IP
     - theme: alt
       text: 📝 日常记录
       link: /records/index

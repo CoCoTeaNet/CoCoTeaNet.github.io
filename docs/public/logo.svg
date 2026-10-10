@@ -44,5 +44,5 @@
 
   <!-- 底部文字 -->
   <text x="100" y="188" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif"
-        font-size="14" font-weight="700" fill="#5c4f43" letter-spacing="1">Log4CoCoTea</text>
+        font-size="14" font-weight="700" fill="#5c4f43" letter-spacing="1">CoCoTea事件簿</text>
 </svg>

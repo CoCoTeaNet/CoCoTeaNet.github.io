@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.64.3",
     "vitepress": "^1.5.0"
   },
   "scripts": {

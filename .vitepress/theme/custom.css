@@ -1,5 +1,5 @@
 /* ============================================
-   Log4CoCoTea - 自定义美化主题
+   CoCoTea事件簿 - 自定义美化主题
    ============================================ */
 
 /* --- 全局配色 --- */
@@ -17,6 +17,30 @@
   --my-bg-card: #ffffff;
   --my-border: #f0ebe3;
   --my-text-muted: #9c927c;
+  --my-text-strong: #3d352e;
+  --my-text-body: #5c4f43;
+  --my-nav-bg: rgba(254, 252, 248, 0.85);
+  --my-quote-bg: rgba(224, 122, 95, 0.04);
+  --my-heading-gradient: linear-gradient(135deg, #3d352e, #5c4f43);
+  --my-scrollbar-track: #fefcf8;
+  --my-scrollbar-thumb: #ddd5c8;
+  --my-scrollbar-thumb-hover: #c9bfaf;
+}
+
+/* --- 暗色模式变量（跟随 html.dark 切换，消除明暗混排） --- */
+.dark {
+  --my-bg-warm: #1b1b1f;
+  --my-bg-card: #202127;
+  --my-border: #2e2e32;
+  --my-text-muted: rgba(235, 235, 245, 0.6);
+  --my-text-strong: rgba(255, 255, 245, 0.9);
+  --my-text-body: rgba(235, 235, 245, 0.75);
+  --my-nav-bg: rgba(27, 27, 31, 0.85);
+  --my-quote-bg: rgba(224, 122, 95, 0.1);
+  --my-heading-gradient: linear-gradient(135deg, #f0ece4, #c9c2b6);
+  --my-scrollbar-track: #161618;
+  --my-scrollbar-thumb: #3c3f44;
+  --my-scrollbar-thumb-hover: #4c5158;
 }
 
 /* --- 全局背景 --- */
@@ -28,7 +52,7 @@ body {
 .VPNav {
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
-  background-color: rgba(254, 252, 248, 0.85) !important;
+  background-color: var(--my-nav-bg);
   border-bottom: 1px solid var(--my-border);
 }
 
@@ -49,23 +73,44 @@ body {
   color: var(--my-accent) !important;
 }
 
-/* --- 首页 Hero 区域 --- */
+/* --- 首页 Hero 区域 ---
+   注意：不覆盖 padding-top，主题默认值为
+   calc(nav-height + 80px)，用于把内容顶到固定导航栏下方；
+   覆盖成固定值会导致标题被固定导航遮挡。 */
 .VPHomeHero {
-  padding-top: 4rem !important;
   padding-bottom: 2rem !important;
 }
 
 .VPHomeHero .name {
-  background: linear-gradient(135deg, #e07a5f 0%, #d86a4a 40%, #c95a3a 80%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
+/* emoji 🍵 的字符框左侧带约 0.37em 透明边距（fallback emoji 字体
+   advance ≈1.35em，而字形本身仅 1em 宽），导致标题可见左缘比 hero
+   其余行（tagline/按钮/副标题）右移约 11px；仅在左对齐布局下用负
+   text-indent 抵消，居中布局（<960px）保持原样以免破坏居中。 */
+@media (min-width: 960px) {
+  .VPHomeHero .name {
+    text-indent: -0.2em;
+  }
+}
+
+/* 渐变必须作用在内层 .clip（实际承载文字的 span）上，
+   否则会被 .clip 自带的 -webkit-text-fill-color 覆盖而不生效 */
+.VPHomeHero .name .clip {
+  background: linear-gradient(135deg, #e07a5f 0%, #d86a4a 40%, #c95a3a 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* name 与 text 的 margin 被基础重置清零，两行之间只剩行高留白
+   （桌面端 64px 行高 - 56px 字号 ≈ 8px），视觉上贴得太近；
+   且主题 .VPHero.has-image .text { margin: 0 } 特异度更高，需 !important。 */
 .VPHomeHero .text {
-  color: #5c4f43 !important;
+  margin-top: 0.35em !important;
+  color: var(--my-text-body) !important;
   font-weight: 500;
 }
 
@@ -93,7 +138,7 @@ body {
   border: 1.5px solid var(--my-border) !important;
   border-radius: 12px !important;
   background: var(--my-bg-card) !important;
-  color: #5c4f43 !important;
+  color: var(--my-text-body) !important;
   font-weight: 500;
   transition: all 0.3s ease !important;
 }
@@ -118,11 +163,12 @@ body {
   padding-top: 2rem !important;
 }
 
+/* 只做外观修饰，不加 padding：
+   内层 .box 已有 24px padding，外层再加会叠加成 48px */
 .VPFeature {
   border: 1px solid var(--my-border);
   border-radius: 16px !important;
   background: var(--my-bg-card) !important;
-  padding: 24px !important;
   transition: all 0.3s ease !important;
   position: relative;
   overflow: hidden;
@@ -152,7 +198,7 @@ body {
 
 .VPFeature .title {
   font-weight: 700 !important;
-  color: #3d352e !important;
+  color: var(--my-text-strong) !important;
   font-size: 1.1rem !important;
 }
 
@@ -183,7 +229,7 @@ body {
 .vp-doc h1 {
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #3d352e, #5c4f43);
+  background: var(--my-heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -192,7 +238,7 @@ body {
 .vp-doc h2 {
   border-top: none !important;
   padding-top: 24px !important;
-  color: #3d352e !important;
+  color: var(--my-text-strong) !important;
   font-weight: 700;
 }
 
@@ -203,7 +249,7 @@ body {
 }
 
 .vp-doc h3 {
-  color: #5c4f43 !important;
+  color: var(--my-text-body) !important;
   font-weight: 600;
 }
 
@@ -232,7 +278,7 @@ body {
 /* 引用块 */
 .vp-doc blockquote {
   border-left: 4px solid var(--my-accent) !important;
-  background: rgba(224, 122, 95, 0.04);
+  background: var(--my-quote-bg);
   border-radius: 0 8px 8px 0;
   padding: 12px 20px;
 }
@@ -263,7 +309,7 @@ body {
 /* --- 文字选择颜色 --- */
 ::selection {
   background: rgba(224, 122, 95, 0.2);
-  color: #3d352e;
+  color: var(--my-text-strong);
 }
 
 /* --- 滚动条美化 --- */
@@ -271,22 +317,19 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--my-bg-warm);
+  background: var(--my-scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #ddd5c8;
+  background: var(--my-scrollbar-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c9bfaf;
+  background: var(--my-scrollbar-thumb-hover);
 }
 
 /* --- 响应式调整 --- */
 @media (max-width: 640px) {
   .VPHomeHero .name {
     font-size: 2.5rem !important;
-  }
-  .VPFeature {
-    padding: 18px !important;
   }
 }
