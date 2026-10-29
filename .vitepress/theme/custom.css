@@ -25,11 +25,14 @@
   --my-scrollbar-track: #fefcf8;
   --my-scrollbar-thumb: #ddd5c8;
   --my-scrollbar-thumb-hover: #c9bfaf;
+  /* 背景画底部融入的页面底色（RGB 分量，便于加透明度） */
+  --art-fade-rgb: 254 252 248;
 }
 
 /* --- 暗色模式变量（跟随 html.dark 切换，消除明暗混排） --- */
 .dark {
   --my-bg-warm: #1b1b1f;
+  --art-fade-rgb: 27 27 31;
   --my-bg-card: #202127;
   --my-border: #2e2e32;
   --my-text-muted: rgba(235, 235, 245, 0.6);
@@ -76,9 +79,10 @@ body {
 /* --- 首页 Hero 区域 ---
    注意：不覆盖 padding-top，主题默认值为
    calc(nav-height + 80px)，用于把内容顶到固定导航栏下方；
-   覆盖成固定值会导致标题被固定导航遮挡。 */
+   覆盖成固定值会导致标题被固定导航遮挡。
+   底部留白用于让按钮行避开背景画的底部渐隐。 */
 .VPHomeHero {
-  padding-bottom: 2rem !important;
+  padding-bottom: 5rem !important;
 }
 
 .VPHomeHero .name {
@@ -325,6 +329,131 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--my-scrollbar-thumb-hover);
+}
+
+/* ============================================
+   首页 Hero 背景画（像素风场景轮播）
+   ============================================ */
+.VPHome {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-art {
+  position: absolute;
+  top: var(--home-art-top, 0);
+  left: 0;
+  right: 0;
+  height: var(--home-art-height, 100vh);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  /* 底部约 96px 缓出收边：先保持画面，再逐渐溶解到页面底色 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - 96px),
+    rgba(0, 0, 0, 0.97) calc(100% - 78px),
+    rgba(0, 0, 0, 0.88) calc(100% - 60px),
+    rgba(0, 0, 0, 0.72) calc(100% - 44px),
+    rgba(0, 0, 0, 0.5) calc(100% - 30px),
+    rgba(0, 0, 0, 0.28) calc(100% - 18px),
+    rgba(0, 0, 0, 0.1) calc(100% - 8px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - 96px),
+    rgba(0, 0, 0, 0.97) calc(100% - 78px),
+    rgba(0, 0, 0, 0.88) calc(100% - 60px),
+    rgba(0, 0, 0, 0.72) calc(100% - 44px),
+    rgba(0, 0, 0, 0.5) calc(100% - 30px),
+    rgba(0, 0, 0, 0.28) calc(100% - 18px),
+    rgba(0, 0, 0, 0.1) calc(100% - 8px),
+    transparent 100%
+  );
+}
+
+/* 高度由 JS 依据 Hero 实测后再显示，避免首屏尺寸错位 */
+.home-art.is-ready {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.home-art__scene {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.home-art__scene.is-active {
+  opacity: 1;
+}
+
+/* 上部压暗保证文字可读；下部先把画面染向页面底色，再交给 mask 溶解，
+   避免暗画面直接淡出到近白底色形成中段光晕 */
+.home-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 14, 11, 0.55) 0%,
+    rgba(18, 14, 11, 0.35) 40%,
+    rgba(18, 14, 11, 0.12) 58%,
+    rgba(18, 14, 11, 0) 66%,
+    rgb(var(--art-fade-rgb) / 0.3) 82%,
+    rgb(var(--art-fade-rgb) / 0.66) 100%
+  );
+}
+
+/* 背景画上的 Hero 文字改为浅色 */
+.VPHomeHero {
+  position: relative;
+  z-index: 1;
+}
+
+.VPHomeHero .name {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 用 background-image 而非 background 简写，避免重置 background-clip 导致文字变成色块 */
+.VPHomeHero .name .clip {
+  background-image: linear-gradient(135deg, #ffffff 0%, #ffe6da 45%, #f4a892 100%);
+}
+
+.VPHomeHero .text {
+  color: rgba(255, 255, 255, 0.94) !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.VPHomeHero .tagline {
+  color: rgba(255, 240, 230, 0.78) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.VPHomeHero .actions .alt {
+  background: rgba(20, 16, 12, 0.32) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.VPHomeHero .actions .alt:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+}
+
+.VPHomeHero .image-src {
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.4));
 }
 
 /* --- 响应式调整 --- */

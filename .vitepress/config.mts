@@ -11,6 +11,9 @@ export default defineConfig({
   // 启用干净美观的 URL
   cleanUrls: true,
 
+  // 默认夜间模式（用户仍可手动切换）
+  appearance: "dark",
+
   // 最后更新时间
   lastUpdated: false,
 
