@@ -17,6 +17,11 @@ export default defineConfig({
   // 最后更新时间
   lastUpdated: false,
 
+  // 站点正式域名，用于生成 sitemap.xml
+  sitemap: {
+    hostname: 'https://live1024.cn'
+  },
+
   themeConfig: {
     logo: '/logo.svg',
 

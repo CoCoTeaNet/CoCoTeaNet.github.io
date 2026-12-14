@@ -6,7 +6,9 @@
 
 #### 在线访问
 
-https://cocoteanet.github.io/
+https://live1024.cn/
+
+（GitHub Pages 默认域名 cocoteanet.github.io 会自动跳转到该域名）
 
 #### 本地开发
 
